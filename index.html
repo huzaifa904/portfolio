@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Huzaifa</title>
+    <meta
+      name="description"
+      content="Huzaifa — independent builder crafting clean, fast software and interfaces for the web."
+    />
+    <meta property="og:title" content="Huzaifa" />
+    <meta
+      property="og:description"
+      content="Independent builder crafting clean, fast software and interfaces for the web."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Precision Custom Cursor (Desktop Pointer-Fine) -->
+    <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+    <div id="cursor-ring" class="cursor-ring" aria-hidden="true">
+      <span id="cursor-label" class="cursor-label"></span>
+    </div>
+
+    <!-- Custom Interactive Right-Edge Scroll Rail (replaces native browser scrollbar) -->
+    <aside id="scroll-rail" class="scroll-rail" aria-label="Page scroll indicator">
+      <span id="rail-index" class="rail-index">01</span>
+      <div id="rail-track" class="rail-track" title="Click to jump">
+        <div id="rail-fill" class="rail-fill"></div>
+      </div>
+      <span class="rail-total">04</span>
+    </aside>
+
+    <!-- Strict 3-Zone Top Bar -->
+    <header id="site-header" class="site-header">
+      <div class="header-inner">
+        <a href="#home" class="brand-wordmark" data-cursor="link">Huzaifa</a>
+
+        <nav class="header-nav" aria-label="Primary navigation">
+          <a href="#home" class="nav-link" data-cursor="link">Home</a>
+          <a href="#statement" class="nav-link" data-cursor="link">About</a>
+          <a href="#work" class="nav-link" data-cursor="link">Work</a>
+          <a href="#path" class="nav-link" data-cursor="link">Process</a>
+        </nav>
+
+        <div class="header-action">
+          <a href="#footer" id="header-email-cta" class="btn-primary btn-header magnetic" data-cursor="link">
+            <span>Contact</span>
+          </a>
+          <button
+            id="mobile-menu-btn"
+            class="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer" hidden>
+        <nav aria-label="Mobile navigation">
+          <a href="#home" class="mobile-link">Home</a>
+          <a href="#statement" class="mobile-link">About</a>
+          <a href="#work" class="mobile-link">Work</a>
+          <a href="#path" class="mobile-link">Process</a>
+          <a href="#footer" class="btn-primary mobile-cta">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- =========================================================
+           SECTION 1: SLOW BOTTOM-UP WIPE + SCROLL-REVEAL HERO
+           ========================================================= -->
+      <section id="home" class="hero-section">
+        <div class="hero-track">
+          <div class="hero-sticky">
+            <div class="hero-stage">
+              <!-- Layer 1: Natural Un-Stretched Condensed Title (wipes bottom-to-top, parts left/right on scroll) -->
+              <div id="hero-backdrop" class="hero-backdrop" aria-hidden="true">
+                <div id="hero-word-top" class="hero-giant-word hero-wipe-word">VIBE</div>
+                <div id="hero-word-bottom" class="hero-giant-word hero-wipe-word hero-wipe-delay">CODER</div>
+              </div>
+
+              <!-- Layer 2: Vivid Crimson Sun Disc & Precision Orbital Ring -->
+              <div class="hero-geometry" aria-hidden="true">
+                <svg id="hero-ring-outer" class="hero-ring hero-ring-outer" viewBox="0 0 680 680" fill="none">
+                  <circle cx="340" cy="340" r="334" stroke="#1D1D1F" stroke-opacity="0.2" stroke-width="1" />
+                  <circle cx="340" cy="6" r="2.6" fill="#1D1D1F" fill-opacity="0.52" />
+                  <circle cx="674" cy="340" r="2.6" fill="#1D1D1F" fill-opacity="0.52" />
+                  <circle cx="340" cy="674" r="2.6" fill="#1D1D1F" fill-opacity="0.52" />
+                  <circle cx="6" cy="340" r="2.6" fill="#1D1D1F" fill-opacity="0.52" />
+                </svg>
+
+                <div id="hero-disc" class="hero-disc"></div>
+              </div>
+
+              <!-- Layer 3: Foreground Cutout Portrait (slow bottom-to-top wipe on arrival) -->
+              <div class="hero-portrait-wrap">
+                <img
+                  id="hero-portrait"
+                  src="./photo.png"
+                  alt="Portrait of Huzaifa"
+                  referrerpolicy="no-referrer"
+                  class="hero-portrait"
+                />
+              </div>
+
+              <!-- Layer 4: Left Profile Column (Pure, Clean, Zero Filler) -->
+              <div id="hero-left" class="hero-left">
+                <h1 class="hero-name">HUZAIFA.</h1>
+                <div id="hero-rule" class="hero-rule" aria-hidden="true"></div>
+                <p class="hero-bio-typed" aria-live="off">
+                  <span id="hero-typed-text"></span><span id="hero-caret" class="hero-caret" aria-hidden="true"></span>
+                </p>
+              </div>
+
+              <!-- Layer 5: Right Outlined Focus Areas (Clean, Grounded Craft) -->
+              <div id="hero-right" class="hero-right">
+                <nav class="discipline-list" aria-label="Focus areas">
+                  <button
+                    type="button"
+                    class="discipline-btn"
+                    data-target="#work"
+                    data-desc="CLEAN LAYOUTS, SHARP TYPOGRAPHY, AND QUIET INTERACTIONS THAT FEEL IMMEDIATE."
+                    data-cursor="link"
+                  >
+                    <span class="discipline-num">01</span>
+                    <span class="discipline-label" data-text="Interfaces">Interfaces</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="discipline-btn"
+                    data-target="#work"
+                    data-desc="TAKING ROUGH IDEAS INTO CLICKABLE BROWSER BUILDS YOU CAN ACTUALLY TEST."
+                    data-cursor="link"
+                  >
+                    <span class="discipline-num">02</span>
+                    <span class="discipline-label" data-text="Prototypes">Prototypes</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="discipline-btn"
+                    data-target="#path"
+                    data-desc="FAST, FOCUSED WEB TOOLS BUILT FROM SCRATCH WITHOUT UNNECESSARY WEIGHT."
+                    data-cursor="link"
+                  >
+                    <span class="discipline-num">03</span>
+                    <span class="discipline-label" data-text="Web Apps">Web Apps</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="discipline-btn"
+                    data-target="#path"
+                    data-desc="QUIET BACKGROUND WORKFLOWS THAT REMOVE REPETITIVE MANUAL WORK."
+                    data-cursor="link"
+                  >
+                    <span class="discipline-num">04</span>
+                    <span class="discipline-label" data-text="Automation">Automation</span>
+                  </button>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Crafted Mobile Hero: Natural Un-Stretched Barlow Condensed Above Portrait -->
+        <div class="hero-mobile">
+          <div class="hero-mobile-stage">
+            <div class="hero-mobile-poster-type" aria-hidden="true">
+              <div class="hero-mobile-word hero-wipe-word">VIBE</div>
+              <div class="hero-mobile-word hero-wipe-word hero-wipe-delay">CODER</div>
+            </div>
+
+            <div class="hero-mobile-visual">
+              <svg class="hero-mobile-ring" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+                <circle cx="180" cy="180" r="176" stroke="#1D1D1F" stroke-opacity="0.18" stroke-width="1" />
+                <circle cx="180" cy="4" r="2.2" fill="#1D1D1F" fill-opacity="0.45" />
+                <circle cx="356" cy="180" r="2.2" fill="#1D1D1F" fill-opacity="0.45" />
+                <circle cx="180" cy="356" r="2.2" fill="#1D1D1F" fill-opacity="0.45" />
+                <circle cx="4" cy="180" r="2.2" fill="#1D1D1F" fill-opacity="0.45" />
+              </svg>
+              <div class="hero-mobile-disc" aria-hidden="true"></div>
+              <img
+                src="./photo.png"
+                alt="Portrait of Huzaifa"
+                referrerpolicy="no-referrer"
+                class="hero-mobile-portrait"
+              />
+            </div>
+          </div>
+
+          <div class="hero-mobile-copy">
+            <h1 class="hero-name">HUZAIFA.</h1>
+            <div class="hero-rule hero-rule-static" aria-hidden="true"></div>
+            <p class="hero-bio-mobile">
+              I TURN IDEAS INTO CLEAN, WORKING SOFTWARE. LESS NOISE, BETTER TASTE, REAL PRODUCTS.
+            </p>
+            <div class="hero-mobile-skills" aria-label="Focus areas">
+              <a href="#work" class="mobile-skill-row">
+                <span class="discipline-num">01</span>
+                <span class="mobile-skill-name">Interfaces</span>
+              </a>
+              <a href="#work" class="mobile-skill-row">
+                <span class="discipline-num">02</span>
+                <span class="mobile-skill-name">Prototypes</span>
+              </a>
+              <a href="#path" class="mobile-skill-row">
+                <span class="discipline-num">03</span>
+                <span class="mobile-skill-name">Web Apps</span>
+              </a>
+              <a href="#path" class="mobile-skill-row">
+                <span class="discipline-num">04</span>
+                <span class="mobile-skill-name">Automation</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION 2: 3D SPATIAL LATTICE + QUIET STATEMENT
+           ========================================================= -->
+      <section id="statement" class="statement-section dark-zone">
+        <div class="statement-track">
+          <div class="statement-sticky">
+            <canvas id="neural-canvas" class="neural-canvas" aria-hidden="true"></canvas>
+
+            <div class="container statement-inner">
+              <div class="statement-meta">
+                <span class="eyebrow eyebrow-dark">02</span>
+                <span id="statement-pct" class="statement-pct">00%</span>
+              </div>
+
+              <p id="statement-text" class="statement-text">
+                Good software doesn&apos;t need noise. I focus on
+                <span data-accent="true">clear ideas</span> and
+                <span data-accent="true">fast execution</span> until it feels effortless.
+              </p>
+
+              <div class="statement-foot">
+                <div class="statement-progress-track">
+                  <div id="statement-progress-bar" class="statement-progress-bar"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION 3: PURE WHITE EDITORIAL WORK (JUST TWO PROJECTS)
+           ========================================================= -->
+      <section id="work" class="work-section">
+        <div class="container">
+          <div class="work-header">
+            <div>
+              <p class="eyebrow reveal-fade">03</p>
+              <h2 class="editorial-display">
+                <span class="line-mask"><span class="line-reveal">SELECTED</span></span>
+                <span class="line-mask"><span class="line-reveal delay-1">WORK.</span></span>
+              </h2>
+            </div>
+          </div>
+
+          <div class="two-builds-grid">
+            <!-- PROJECT 01: KINETIX -->
+            <article class="project-showcase" data-project-card>
+              <div class="specimen-stage specimen-kinetix" id="kinetix-stage">
+                <div class="specimen-grid-bg" aria-hidden="true"></div>
+                <div class="specimen-center">
+                  <div class="kinetix-readout" id="kinetix-word">Snappy.</div>
+                  <div class="kinetix-track" aria-hidden="true">
+                    <div class="kinetix-puck" id="kinetix-puck"></div>
+                  </div>
+                </div>
+
+                <div class="specimen-controls" role="group" aria-label="Kinetix spring feel">
+                  <button type="button" class="seg-btn is-active" data-kinetix="snappy" data-cursor="link">Snappy</button>
+                  <button type="button" class="seg-btn" data-kinetix="fluid" data-cursor="link">Fluid</button>
+                  <button type="button" class="seg-btn" data-kinetix="weighted" data-cursor="link">Weighted</button>
+                </div>
+              </div>
+
+              <div class="project-caption">
+                <div class="project-caption-top">
+                  <div class="project-meta">
+                    <span class="project-num">01</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Interfaces</span>
+                    <span aria-hidden="true">·</span>
+                    <span>2026</span>
+                  </div>
+                  <button type="button" class="project-link" data-open-project="kinetix" data-cursor="inspect">
+                    <span>Details</span>
+                    <svg class="icon-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+                <h3 class="project-title">Kinetix</h3>
+                <p class="project-desc">
+                  A browser tool for tuning spring motion and display typography directly by eye.
+                </p>
+              </div>
+            </article>
+
+            <!-- PROJECT 02: RELAY -->
+            <article class="project-showcase" data-project-card>
+              <div class="specimen-stage specimen-relay" id="relay-stage">
+                <div class="relay-sheet" id="relay-sheet">
+                  <div class="relay-sheet-head">
+                    <span class="relay-sheet-label" id="relay-label">Raw Note</span>
+                    <span class="relay-sheet-step" id="relay-step">01 / 03</span>
+                  </div>
+                  <h4 class="relay-sheet-title" id="relay-title">Voice memo at 11:40 PM</h4>
+                  <div class="relay-sheet-body" id="relay-body">
+                    <p>Need a quiet one-page booking link for independent studios—no login walls, instant calendar lock, clean typography.</p>
+                  </div>
+                </div>
+
+                <div class="specimen-controls" role="group" aria-label="Relay workflow stage">
+                  <button type="button" class="seg-btn is-active" data-relay="note" data-cursor="link">Raw Note</button>
+                  <button type="button" class="seg-btn" data-relay="brief" data-cursor="link">Brief</button>
+                  <button type="button" class="seg-btn" data-relay="ship" data-cursor="link">Plan</button>
+                </div>
+              </div>
+
+              <div class="project-caption">
+                <div class="project-caption-top">
+                  <div class="project-meta">
+                    <span class="project-num">02</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Web App</span>
+                    <span aria-hidden="true">·</span>
+                    <span>2026</span>
+                  </div>
+                  <button type="button" class="project-link" data-open-project="relay" data-cursor="inspect">
+                    <span>Details</span>
+                    <svg class="icon-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+                <h3 class="project-title">Relay</h3>
+                <p class="project-desc">
+                  Turns rough voice notes into clear one-page briefs and focused release checklists.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION 4: HORIZONTAL-SCROLL PROCESS (SMOOTH CONTINUOUS ZOOM)
+           ========================================================= -->
+      <section id="path" class="path-section">
+        <div id="path-track" class="path-track">
+          <div class="path-sticky">
+            <div class="path-top-bar">
+              <div class="container path-top-inner">
+                <div>
+                  <p class="eyebrow">04</p>
+                  <h2 class="path-heading">How I work.</h2>
+                </div>
+                <div class="path-counter">
+                  <span id="path-active-num" class="path-active-num">01</span>
+                  <span class="path-counter-sep">/</span>
+                  <span>04</span>
+                </div>
+              </div>
+              <div class="path-progress-rail">
+                <div id="path-progress-fill" class="path-progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="path-viewport">
+              <div id="path-reel" class="path-reel">
+                <!-- Step 01 -->
+                <article class="path-panel">
+                  <div class="path-panel-top">
+                    <span class="path-big-num">01</span>
+                    <svg class="path-blueprint" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                      <circle cx="60" cy="60" r="46" stroke="#1D1D1F" stroke-opacity="0.16" stroke-width="1" />
+                      <circle cx="60" cy="60" r="18" stroke="#E11D2E" stroke-width="1.5" />
+                      <line x1="60" y1="4" x2="60" y2="116" stroke="#1D1D1F" stroke-opacity="0.14" stroke-width="1" />
+                      <line x1="4" y1="60" x2="116" y2="60" stroke="#1D1D1F" stroke-opacity="0.14" stroke-width="1" />
+                    </svg>
+                  </div>
+                  <div class="path-panel-copy">
+                    <span class="path-kicker">Step One</span>
+                    <h3>Clarify</h3>
+                    <p>
+                      Cut away every extra screen until one obvious idea remains. Good work starts
+                      with knowing what to leave out.
+                    </p>
+                  </div>
+                  <div class="path-panel-foot">
+                    <span>Scope</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Structure</span>
+                  </div>
+                </article>
+
+                <!-- Step 02 -->
+                <article class="path-panel">
+                  <div class="path-panel-top">
+                    <span class="path-big-num">02</span>
+                    <svg class="path-blueprint" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                      <rect x="16" y="16" width="88" height="88" rx="8" stroke="#1D1D1F" stroke-opacity="0.16" stroke-width="1" />
+                      <line x1="16" y1="46" x2="104" y2="46" stroke="#1D1D1F" stroke-opacity="0.14" stroke-width="1" />
+                      <line x1="46" y1="46" x2="46" y2="104" stroke="#1D1D1F" stroke-opacity="0.14" stroke-width="1" />
+                      <rect x="56" y="56" width="38" height="38" rx="4" fill="#E11D2E" />
+                    </svg>
+                  </div>
+                  <div class="path-panel-copy">
+                    <span class="path-kicker">Step Two</span>
+                    <h3>Design</h3>
+                    <p>
+                      Set typography, spacing, and visual rhythm early so the interface feels calm
+                      and intentional before writing logic.
+                    </p>
+                  </div>
+                  <div class="path-panel-foot">
+                    <span>Typography</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Layout</span>
+                  </div>
+                </article>
+
+                <!-- Step 03 -->
+                <article class="path-panel">
+                  <div class="path-panel-top">
+                    <span class="path-big-num">03</span>
+                    <svg class="path-blueprint" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                      <line x1="10" y1="60" x2="110" y2="60" stroke="#1D1D1F" stroke-opacity="0.14" stroke-width="1" />
+                      <path d="M 10 92 C 26 92, 30 16, 46 22 C 62 28, 66 80, 82 70 C 96 62, 100 56, 110 60" stroke="#E11D2E" stroke-width="2" stroke-linecap="round" />
+                      <circle cx="46" cy="22" r="4" fill="#1D1D1F" />
+                    </svg>
+                  </div>
+                  <div class="path-panel-copy">
+                    <span class="path-kicker">Step Three</span>
+                    <h3>Build</h3>
+                    <p>
+                      Iterate live in the browser—refining interactions, motion, and responsiveness
+                      until every click feels immediate.
+                    </p>
+                  </div>
+                  <div class="path-panel-foot">
+                    <span>Code</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Motion</span>
+                  </div>
+                </article>
+
+                <!-- Step 04 -->
+                <article class="path-panel path-panel-final">
+                  <div class="path-panel-top">
+                    <span class="path-big-num">04</span>
+                    <svg class="path-blueprint" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                      <circle cx="60" cy="60" r="46" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="4 6" />
+                      <circle cx="60" cy="60" r="24" fill="#E11D2E" />
+                      <path d="M52 68L68 52M68 52H56M68 52V64" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                  <div class="path-panel-copy">
+                    <span class="path-kicker">Step Four</span>
+                    <h3>Release</h3>
+                    <p>
+                      Verify every edge case across desktop and mobile, remove anything unnecessary,
+                      and put a live link in people&apos;s hands.
+                    </p>
+                  </div>
+                  <div class="path-panel-foot">
+                    <span>Polish</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Launch</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         FULL CLEAN WHITE FOOTER (ZERO BUZZWORDS)
+         ========================================================= -->
+    <footer id="footer" class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-headline-block">
+            <h2 class="footer-headline">Let&apos;s build something.</h2>
+          </div>
+
+          <div id="footer-email-group" class="footer-cta-block">
+            <a href="mailto:huzaifa02322103@gmail.com" class="footer-email-giant" data-cursor="link">
+              huzaifa02322103@gmail.com
+            </a>
+            <div class="footer-cta-actions">
+              <button type="button" class="btn-primary copy-email-btn magnetic" data-cursor="link">
+                <span class="copy-label">Copy Email</span>
+              </button>
+              <a href="mailto:huzaifa02322103@gmail.com" class="btn-outline" data-cursor="link">
+                Email ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-directory">
+          <div class="footer-col-brand">
+            <a href="#home" class="footer-wordmark" data-cursor="link">Huzaifa</a>
+            <p class="footer-bio">
+              Independent builder crafting clean, fast software for the web.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-col-title">Pages</h3>
+            <ul class="footer-list">
+              <li><a href="#home" data-cursor="link">Home</a></li>
+              <li><a href="#statement" data-cursor="link">About</a></li>
+              <li><a href="#work" data-cursor="link">Work</a></li>
+              <li><a href="#path" data-cursor="link">Process</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-col-title">Links</h3>
+            <ul class="footer-list">
+              <li><a href="https://github.com" target="_blank" rel="noreferrer" data-cursor="link">GitHub ↗</a></li>
+              <li><a href="https://x.com" target="_blank" rel="noreferrer" data-cursor="link">X ↗</a></li>
+              <li><a href="https://linkedin.com" target="_blank" rel="noreferrer" data-cursor="link">LinkedIn ↗</a></li>
+              <li><a href="mailto:huzaifa02322103@gmail.com" data-cursor="link">Email ↗</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span class="footer-copy">© 2026 Huzaifa</span>
+          <button id="back-to-top" type="button" class="back-top-btn" data-cursor="link">
+            Back to top ↑
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Light-Mode Project Details Sheet -->
+    <div id="case-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <div id="modal-meta" class="modal-meta"></div>
+          <button id="modal-close" type="button" class="modal-close-btn" aria-label="Close details" data-cursor="link">
+            ✕
+          </button>
+        </div>
+        <div class="modal-body">
+          <h3 id="modal-title" class="modal-title"></h3>
+          <p id="modal-tagline" class="modal-tagline"></p>
+          <div class="modal-notes">
+            <div>
+              <h4>The Idea</h4>
+              <p id="modal-spark"></p>
+            </div>
+            <div>
+              <h4>How It Works</h4>
+              <p id="modal-shipped"></p>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <span id="modal-stack" class="modal-stack"></span>
+            <button id="modal-done" type="button" class="btn-primary" data-cursor="link">
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
